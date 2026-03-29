@@ -14,6 +14,11 @@ public class RedditMcpServer {
     private static final Logger log = LoggerFactory.getLogger(RedditMcpServer.class);
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
+    private static String resolveVersion() {
+        String v = RedditMcpServer.class.getPackage().getImplementationVersion();
+        return v != null ? v : "dev";
+    }
+
     public static void main(String[] args) {
         try {
             if (args.length > 0) {
@@ -50,7 +55,7 @@ public class RedditMcpServer {
                 new JacksonMcpJsonMapper(OBJECT_MAPPER));
 
         McpSyncServer server = McpServer.sync(transport)
-                .serverInfo("reddit", "1.0.0")
+                .serverInfo("reddit", resolveVersion())
                 .capabilities(ServerCapabilities.builder()
                         .tools(true)
                         .build())
